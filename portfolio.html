@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aashish Raj S — Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10122b;--bg2:#181b3d;--ink:#ecebff;--mute:#9a9cc8;--line:#2d3163;--a:#7c7cff;--b:#ff7a6b;--c:#6df0c2;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f3ff;--bg2:#e6e5fb;--ink:#151738;--mute:#5a5d8f;--line:#c9c8ee;--a:#4b4bf0;--b:#e0492f;--c:#0d9a74;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f4f3ff;--bg2:#e6e5fb;--ink:#151738;--mute:#5a5d8f;--line:#c9c8ee;--a:#4b4bf0;--b:#e0492f;--c:#0d9a74;color-scheme:light}
+:root[data-theme="dark"]{--bg:#10122b;--bg2:#181b3d;--ink:#ecebff;--mute:#9a9cc8;--line:#2d3163;--a:#7c7cff;--b:#ff7a6b;--c:#6df0c2;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.02;margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header{position:relative;z-index:1}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,5vw,64px)}
+nav b{font-family:"Bricolage Grotesque";font-size:20px}
+nav div{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer;font:inherit;font-size:14px}
+section{padding:90px clamp(18px,5vw,64px);max-width:1200px;margin:auto}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;min-height:82vh;padding-top:30px}
+.req{color:var(--c);font-size:15px;margin-bottom:18px;font-family:"Instrument Sans";font-weight:600}
+h1{font-size:clamp(46px,7.4vw,104px);font-weight:800;letter-spacing:-.035em}
+h1 span{display:inline-block;opacity:0;transform:translateY(40px) rotate(3deg);animation:up .8s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.lead{color:var(--mute);max-width:46ch;margin:26px 0}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border-radius:12px;border:1px solid var(--line);text-decoration:none;font-weight:600;transition:transform .2s,background .2s}
+.btn.p{background:var(--a);border-color:var(--a);color:#fff}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.diagram{background:linear-gradient(160deg,var(--bg2),transparent);border:1px solid var(--line);border-radius:28px;padding:10px}
+.diagram svg{width:100%;height:auto;display:block}
+.node{cursor:pointer}
+.node rect{fill:var(--bg);stroke:var(--line);stroke-width:2;transition:all .25s}
+.node text{fill:var(--ink);font:600 15px "Instrument Sans"}
+.node .s{fill:var(--mute);font-weight:400;font-size:12px}
+.node:hover rect,.node.on rect{stroke:var(--c);fill:var(--bg2);transform:scale(1.04);transform-box:fill-box;transform-origin:center}
+.wire{stroke:var(--line);stroke-width:2;stroke-dasharray:5 7;fill:none}
+.pk{fill:var(--b)}.pk.r{fill:var(--c)}
+.hint{text-align:center;color:var(--mute);font-size:13px;margin:4px 0 10px}
+h2{font-size:clamp(34px,5vw,60px);font-weight:800;letter-spacing:-.03em;margin-bottom:12px}
+.sub{color:var(--mute);max-width:54ch;margin-bottom:36px}
+.layer{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+.tabs{display:flex;flex-direction:column;gap:10px}
+.tab{text-align:left;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font:inherit;transition:all .25s}
+.tab strong{display:block;font:800 22px "Bricolage Grotesque"}
+.tab small{color:var(--mute)}
+.tab.on{background:var(--bg2);border-color:var(--a);transform:translateX(10px)}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:26px;min-height:300px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chips i{font-style:normal;padding:6px 13px;border-radius:99px;border:1px solid var(--line);font-size:14px;animation:pop .4s backwards}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+pre{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--c);min-height:150px;white-space:pre-wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;perspective:900px}
+.card{position:relative;border:1px solid var(--line);border-radius:22px;padding:26px;background:var(--bg2);transition:transform .15s,border-color .2s;transform-style:preserve-3d;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--a) 35%,transparent),transparent 70%);opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}.card:hover{border-color:var(--a)}
+.card>*{position:relative}
+.card h3{font-size:26px;margin-bottom:10px}
+.card p{color:var(--mute);margin:0 0 16px;font-size:15.5px}
+.card em{font-style:normal;color:var(--c);font-size:14px}
+.tl{border-left:2px solid var(--line);margin-left:8px}
+.tl div{padding:0 0 34px 28px;position:relative;cursor:default}
+.tl div::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--a);transition:all .25s}
+.tl div:hover::before{background:var(--b);border-color:var(--b);transform:scale(1.4)}
+.tl b{font:800 22px "Bricolage Grotesque"}.tl span{color:var(--mute);display:block;font-size:14px}
+.term{background:var(--bg2);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.term header{display:flex;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.term header i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+#out{padding:18px 20px;height:240px;overflow:auto;font:14.5px/1.65 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+#out .u{color:var(--c)}
+.in{display:flex;gap:10px;padding:0 20px 18px;font:14.5px ui-monospace,Menlo,Consolas,monospace}
+.in span{color:var(--b)}
+#cmd{flex:1;background:none;border:0;color:var(--ink);font:inherit;outline:none}
+footer{text-align:center;color:var(--mute);padding:40px 20px 60px;font-size:14px}
+.rv{opacity:0;transform:translateY(24px);transition:all .7s}.rv.in2{opacity:1;transform:none}
+.scene{position:relative;max-width:520px;width:100%;margin-inline:auto}
+.scene svg{width:100%;height:auto;display:block;overflow:visible}
+.glow{fill:var(--a);opacity:.16;transform-box:fill-box;transform-origin:center;animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07);opacity:.26}}
+.bob{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.hand{animation:typ .34s ease-in-out infinite alternate}.hand.b{animation-delay:.17s}
+@keyframes typ{to{transform:translateY(-4px)}}
+#hd{transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s ease-out}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg) translateY(-2px)}}
+.steam{animation:st 2.4s ease-in-out infinite}
+@keyframes st{0%{opacity:0;transform:translateY(5px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.ln{transform-box:fill-box;transform-origin:left;animation:ln 4.5s steps(14) infinite}
+@keyframes ln{0%{transform:scaleX(0)}55%,100%{transform:scaleX(1)}}
+.fb{position:absolute;border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:12px;padding:8px 14px;font:600 14px "Instrument Sans",sans-serif;cursor:pointer;animation:fl 4s ease-in-out infinite;transition:border-color .2s}
+.fb:hover{border-color:var(--c)}
+@keyframes fl{50%{transform:translateY(-10px)}}
+@media(max-width:800px){.hero,.layer{grid-template-columns:1fr}.tab.on{transform:none}nav div a{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 span,.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header>
+<nav><b>AR.dev</b><div><a href="#stack">Stack</a><a href="#work">Work</a><a href="#path">Path</a><a href="#talk">Contact</a><button id="theme" aria-label="Toggle theme">Theme</button></div></nav>
+</header>
+<main>
+<section class="hero">
+<div>
+<p class="req">GET /developers/aashish-raj-s → 200 OK</p>
+<h1 aria-label="I build the whole request.">
+<span style="animation-delay:.1s">I</span> <span style="animation-delay:.2s">build</span> <span style="animation-delay:.3s">the</span> <span style="animation-delay:.4s">whole</span> <span style="animation-delay:.5s">request.</span></h1>
+<p class="lead">Full Stack Developer from Chennai. I build the dashboard people use, the API behind it, and the database and reports that keep teams moving. Click a floating tag to see my tools.</p>
+<div class="btns"><a class="btn p" href="#work">See my work</a><a class="btn" href="#talk">Send a request</a></div>
+</div>
+<div class="scene" aria-label="Animated illustration of a developer typing at a desk">
+<svg viewBox="0 0 480 400" role="img" aria-label="Developer typing on a laptop beside a code monitor">
+<circle class="glow" cx="240" cy="190" r="190"/>
+<rect x="290" y="110" width="170" height="120" rx="10" fill="#0b0d22" stroke="var(--line)" stroke-width="3"/>
+<g id="ln"></g>
+<rect x="367" y="230" width="16" height="60" fill="var(--line)"/><rect x="335" y="288" width="80" height="8" rx="4" fill="var(--line)"/>
+<rect x="10" y="300" width="460" height="16" rx="8" fill="var(--line)"/>
+<g class="bob">
+<path d="M128 308 Q128 240 190 224 L290 224 Q352 240 352 308Z" fill="var(--a)"/>
+<rect x="222" y="190" width="36" height="40" fill="#a8714b"/>
+<path d="M196 228 Q240 262 284 228 Q270 212 240 212 Q210 212 196 228Z" fill="#000" opacity=".22"/>
+<path d="M228 248 L226 276 M252 248 L254 276" stroke="#f4f3ff" stroke-width="2.4" stroke-linecap="round"/>
+<g class="sway"><g id="hd">
+<circle cx="198" cy="162" r="9" fill="#c58a5f"/><circle cx="282" cy="162" r="9" fill="#c58a5f"/>
+<path d="M202 140 Q202 116 240 116 Q278 116 278 140 L278 176 Q278 210 240 214 Q202 210 202 176Z" fill="#c58a5f"/>
+<path d="M202 166 Q204 216 240 220 Q276 216 278 166 Q270 192 240 194 Q210 192 202 166Z" fill="#231a1c"/>
+<path d="M221 184 Q240 176 259 184 Q240 188 221 184Z" fill="#231a1c"/>
+<path d="M229 190 Q240 199 251 190Z" fill="#fff"/>
+<path d="M240 160 Q236 173 242 175" stroke="#a8714b" stroke-width="2" fill="none" stroke-linecap="round"/>
+<g class="blink"><ellipse cx="222" cy="155" rx="6" ry="4.6" fill="#fff"/><ellipse cx="258" cy="155" rx="6" ry="4.6" fill="#fff"/><g id="pu"><circle cx="222" cy="155" r="3" fill="#1a1218"/><circle cx="258" cy="155" r="3" fill="#1a1218"/></g></g>
+<path d="M211 143 Q222 138 233 142 M247 142 Q258 138 269 143" stroke="#1b1620" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+<g fill="#fff" fill-opacity=".1" stroke="#2a2030" stroke-width="3"><rect x="207" y="144" width="30" height="23" rx="6"/><rect x="243" y="144" width="30" height="23" rx="6"/></g>
+<path d="M237 150 H243" stroke="#d4a24c" stroke-width="2.6"/><path d="M207 150 L198 152 M273 150 L282 152" stroke="#2a2030" stroke-width="2.6"/>
+<path d="M194 152 Q182 104 214 90 Q238 76 266 86 Q296 94 288 134 Q290 148 282 154 Q282 130 264 120 Q240 110 216 122 Q200 132 194 152Z" fill="#1b1620"/>
+<path d="M208 100 L202 80 L226 92Z M240 88 L250 70 L264 90Z M268 92 L288 82 L284 106Z M222 88 L226 72 L238 88Z" fill="#1b1620"/>
+</g></g>
+<path d="M150 252 Q140 294 202 296" fill="none" stroke="var(--a)" stroke-width="28" stroke-linecap="round"/>
+<path d="M330 252 Q340 294 278 296" fill="none" stroke="var(--a)" stroke-width="28" stroke-linecap="round"/>
+</g>
+<rect x="172" y="244" width="136" height="50" rx="7" fill="#2a2e5c" stroke="var(--line)" stroke-width="2"/>
+<circle cx="240" cy="269" r="8" fill="var(--c)"><animate attributeName="opacity" values=".4;1;.4" dur="2.4s" repeatCount="indefinite"/></circle>
+<rect x="160" y="292" width="160" height="10" rx="5" fill="#8e91c4"/>
+<circle class="hand" cx="204" cy="291" r="10" fill="#c58a5f"/><circle class="hand b" cx="276" cy="291" r="10" fill="#c58a5f"/>
+<rect x="96" y="274" width="26" height="26" rx="5" fill="var(--b)"/><path d="M122 280 Q136 282 122 294" stroke="var(--b)" stroke-width="4" fill="none"/>
+<path class="steam" d="M104 268 Q98 258 106 250" stroke="var(--mute)" stroke-width="2.4" fill="none" stroke-linecap="round"/><path class="steam" style="animation-delay:-1.2s" d="M114 268 Q120 258 112 250" stroke="var(--mute)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+</svg>
+<button class="fb" style="left:0;top:12%" data-l="0">&lt;/&gt; React</button>
+<button class="fb" style="left:2%;top:44%;animation-delay:-1.3s" data-l="1">{ } Node</button>
+<button class="fb" style="right:4%;top:2%;animation-delay:-2.4s" data-l="2">MySQL</button>
+</div>
+<div class="diagram" hidden>
+<p class="hint">Live request. Click a layer.</p>
+<svg viewBox="0 0 440 400" role="img" aria-label="Request flowing from client to API to database">
+<path id="p1" class="wire" d="M120 70 H320 Q360 70 360 110 V150"/>
+<path id="p2" class="wire" d="M360 230 V260 Q360 300 320 300 H120"/>
+<path id="p3" class="wire" d="M80 110 V260"/>
+<g class="node on" data-l="0" tabindex="0" role="button"><rect x="30" y="40" width="180" height="60" rx="16"/><text x="50" y="68">Client</text><text class="s" x="50" y="88">React · JavaScript</text></g>
+<g class="node" data-l="1" tabindex="0" role="button"><rect x="270" y="150" width="150" height="80" rx="16"/><text x="290" y="182">API</text><text class="s" x="290" y="204">Node · Express</text></g>
+<g class="node" data-l="2" tabindex="0" role="button"><rect x="30" y="270" width="180" height="60" rx="16"/><text x="50" y="298">Data + Infra</text><text class="s" x="50" y="318">MySQL · Power BI</text></g>
+<circle class="pk" r="6"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+<circle class="pk r" r="6"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+<circle class="pk" r="4"><animateMotion dur="2.2s" repeatCount="indefinite" path="M80 110 V260"/></circle>
+</svg>
+</div>
+</section>
+
+<section id="stack" class="rv">
+<h2>One request, three layers.</h2>
+<p class="sub">Pick a layer to see the tools I reach for and a snippet of how I write it.</p>
+<div class="layer">
+<div class="tabs" id="tabs"></div>
+<div class="panel"><div class="chips" id="chips"></div><pre id="code"></pre></div>
+</div>
+</section>
+
+<section id="work" class="rv">
+<h2>Things I shipped.</h2>
+<p class="sub">A private enterprise tool and two public repos. Open a card, or contact me about NexOps.</p>
+<div class="grid">
+<a class="card" style="text-decoration:none" href="#talk"><h3>NexOps</h3><p>Admin dashboard for back-office teams. Cut ticket-resolution time by about 40%, serves 200+ internal users and cut manual reporting by 50%. Source is private, so ask me about it.</p><em>JavaScript · MySQL · Power BI</em></a>
+<a class="card" style="text-decoration:none" href="https://github.com/Aashish-coder-007/Smart_Attendance_Capturing"><h3>Smart Attendance Capturing</h3><p>A secure mobile app that captures employee details such as photograph, name, designation, employee number and office address.</p><em>Mobile app · Public repo</em></a>
+<a class="card" style="text-decoration:none" href="https://github.com/Aashish-coder-007/gurutechsolutions.github.io"><h3>Guru Tech Solutions</h3><p>The official website for Guru Tech Solutions, built as a static site.</p><em>HTML · Public repo</em></a>
+</div>
+</section>
+
+<section id="path" class="rv">
+<h2>The path so far.</h2>
+<p class="sub">Hover a point on the line.</p>
+<div class="tl">
+<div><b>Process Automation &amp; Web App Developer</b><span>Hexaware Technology, Chennai · Jan 2024 – Feb 2026</span>Built NexOps and automated reporting with MySQL, JavaScript and Power BI.</div>
+<div><b>Intern Software Engineer</b><span>X4plore, Arupukottai · Jan – May 2022</span>Helped plan product rollouts and integrate new features.</div>
+<div><b>Web Developer Intern</b><span>Winways Technologies &amp; Pepperlearn, Madurai · 2020 – 2021</span>Built responsive pages and improved load times with HTML, CSS, JavaScript and Bootstrap.</div>
+<div><b>B.E. Computer Science and Engineering</b><span>Sethu Institute of Technology · GPA 9.1</span>AWS, GUVI and Intel certifications in AI and machine learning.</div>
+</div>
+</section>
+
+<section id="talk" class="rv">
+<h2>Send a request.</h2>
+<p class="sub">Try the console below. Type <b>help</b> to start.</p>
+<div class="btns" style="margin-bottom:24px"><a class="btn p" href="mailto:aashishguru2001@gmail.com">Email</a><a class="btn" href="https://www.linkedin.com/in/aashish-raj-s">LinkedIn</a><a class="btn" href="https://github.com/Aashish-coder-007">GitHub</a></div>
+<div class="term"><header><i></i><i></i><i></i></header><div id="out" aria-live="polite"></div>
+<label class="in"><span>$</span><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Console command" placeholder="type a command"></label></div>
+</section>
+</main>
+<footer>© 2026 Aashish Raj S. Built by hand, served warm.</footer>
+
+<script>
+const L=[
+{n:"Frontend",d:"What people see and touch",t:["React","JavaScript","HTML","CSS","Bootstrap","React Native"],c:"// sample: a ticket list in React\nconst Tickets = ({ items }) => (\n  <ul>\n    {items.map(t => (\n      <li key={t.id}>{t.title} · {t.status}</li>\n    ))}\n  </ul>\n);"},
+{n:"Backend",d:"Where the rules live",t:["Node.js","Express.js","REST APIs","Python","Firebase"],c:"// sample: an Express route\napp.get('/api/tickets', async (req, res) => {\n  const rows = await db.query(\n    'SELECT * FROM tickets WHERE status = ?',\n    [req.query.status]\n  );\n  res.json(rows);\n});"},
+{n:"Data and automation",d:"What remembers and what reports",t:["MySQL","SQL Server","Power BI","DAX","Power Query","Advanced Excel"],c:"-- sample: tickets by status\nSELECT status, COUNT(*) AS total\nFROM tickets\nGROUP BY status\nORDER BY total DESC;"}];
+const tabs=document.getElementById('tabs'),chips=document.getElementById('chips'),code=document.getElementById('code');
+let timer;
+function show(i){
+ [...tabs.children].forEach((b,j)=>b.classList.toggle('on',i===j));
+ document.querySelectorAll('.node').forEach(n=>n.classList.toggle('on',+n.dataset.l===i));
+ chips.innerHTML=L[i].t.map((x,k)=>`<i style="animation-delay:${k*60}ms">${x}</i>`).join('');
+ clearInterval(timer);code.textContent='';let p=0;const s=L[i].c;
+ timer=setInterval(()=>{code.textContent=s.slice(0,++p);if(p>=s.length)clearInterval(timer)},14);
+}
+L.forEach((l,i)=>{const b=document.createElement('button');b.className='tab';b.innerHTML=`<strong>${l.n}</strong><small>${l.d}</small>`;b.onclick=()=>show(i);tabs.appendChild(b)});
+document.querySelectorAll('.node').forEach(n=>{const go=()=>{show(+n.dataset.l);document.getElementById('stack').scrollIntoView({behavior:'smooth'})};n.onclick=go;n.onkeydown=e=>{if(e.key==='Enter')go()}});
+show(0);
+
+// card tilt + spotlight
+document.querySelectorAll('.card').forEach(c=>{
+ c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.transform=`rotateY(${(x-.5)*12}deg) rotateX(${(.5-y)*12}deg)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+ c.addEventListener('mouseleave',()=>c.style.transform='')});
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in2');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// theme
+const root=document.documentElement;
+document.getElementById('theme').onclick=()=>{const dark=getComputedStyle(root).colorScheme==='dark';root.dataset.theme=dark?'light':'dark'};
+
+// particle network reacting to cursor
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');let W,H,P=[],m={x:-999,y:-999};
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:Math.min(80,Math.floor(W*H/18000))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
+addEventListener('resize',size);addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY});size();
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function frame(){
+ cx.clearRect(0,0,W,H);const cs=getComputedStyle(root),a=cs.getPropertyValue('--a').trim(),b=cs.getPropertyValue('--c').trim();
+ P.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+  const dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);if(d<140){p.x+=dx/d*1.6;p.y+=dy/d*1.6}
+  cx.fillStyle=a;cx.globalAlpha=.55;cx.beginPath();cx.arc(p.x,p.y,2,0,7);cx.fill();
+  for(let j=i+1;j<P.length;j++){const q=P[j],e=Math.hypot(p.x-q.x,p.y-q.y);if(e<120){cx.strokeStyle=a;cx.globalAlpha=.18*(1-e/120);cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}
+  if(d<180){cx.strokeStyle=b;cx.globalAlpha=.4*(1-d/180);cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(m.x,m.y);cx.stroke()}});
+ if(!reduce)requestAnimationFrame(frame)}
+frame();
+
+// developer scene: code lines + eye tracking + floating badges
+const lg=document.getElementById('ln'),cols=['--a','--c','--b'];
+[60,100,40,120,80,110,60,90].forEach((w,i)=>{const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('x',306+(i%3===1||i%4===3?14:0));r.setAttribute('y',124+i*12);r.setAttribute('width',w);r.setAttribute('height',6);r.setAttribute('rx',3);r.setAttribute('class','ln');r.style.fill=`var(${cols[i%3]})`;r.style.animationDelay=(i*.35)+'s';lg.appendChild(r)});
+const hd=document.getElementById('hd'),pu=document.getElementById('pu');
+addEventListener('pointermove',e=>{const r=hd.ownerSVGElement.getBoundingClientRect(),dx=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width*.8))),dy=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height*.4))/(r.height*.8)));hd.style.transform=`translate(${dx*4}px,${dy*2}px) rotate(${dx*5}deg)`;pu.style.transform=`translate(${dx*2.2}px,${dy*1.6}px)`});
+document.querySelectorAll('.fb').forEach(b=>b.onclick=()=>{show(+b.dataset.l);document.getElementById('stack').scrollIntoView({behavior:'smooth'})});
+
+// console
+const out=document.getElementById('out'),cmd=document.getElementById('cmd');
+const R={help:"Commands: about, skills, projects, contact, theme, clear",
+about:"Full Stack Developer in Chennai. B.E. Computer Science, GPA 9.1. I build admin dashboards and automation tools.",
+skills:"Frontend: React, JavaScript, HTML, CSS\nBackend: Node.js, Express, REST APIs, Python\nData: MySQL, SQL Server, Power BI, DAX",
+projects:"1. NexOps (private)\n2. Smart Attendance Capturing\n3. Guru Tech Solutions website",
+contact:"Email: aashishguru2001@gmail.com\nGitHub: github.com/Aashish-coder-007\nLinkedIn: linkedin.com/in/aashish-raj-s"};
+function print(t,u){const d=document.createElement('div');if(u)d.className='u';d.textContent=t;out.appendChild(d);out.scrollTop=out.scrollHeight}
+print("200 OK. Console ready. Type help.");
+cmd.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=cmd.value.trim().toLowerCase();cmd.value='';if(!v)return;print('$ '+v,1);
+ if(v==='clear')out.innerHTML='';else if(v==='theme')document.getElementById('theme').click();
+ else print(R[v]||`404: "${v}" not found. Type help.`)});
+</script>
+</body>
+</html>
